@@ -1,29 +1,101 @@
 import React from "react";
+
 import useTvShowList from "../../Hooks/UseTvShowList";
+
 import TvShowCard from "./TvShowCard";
 
+import { FiTv } from "react-icons/fi";
+
 const TvShowsList = () => {
-  const { tvShow } = useTvShowList();
+  const { tvShow } =
+    useTvShowList();
 
   return (
-    <section className="relative px-5 md:px-10 py-10">
+    <section
+      className="
+        relative
+        px-5 md:px-10
+        py-12
+        bg-[#050505]
+      "
+    >
 
-      {/* 📺 Section Header */}
-      <div className="flex items-center justify-between mb-8 px-2">
+      {/* Header */}
+      <div
+        className="
+          flex items-center justify-between
+          mb-10
+        "
+      >
+
+        {/* Left */}
         <div>
-          <h1 className="text-2xl md:text-3xl font-semibold text-white tracking-wide">
+
+          {/* Small Label */}
+          <div
+            className="
+              flex items-center gap-2
+            "
+          >
+
+            <span
+              className="
+                text-red-500
+                text-xs
+                font-semibold
+                tracking-[0.3em]
+                uppercase
+              "
+            >
+              Stream
+            </span>
+
+            <FiTv className="text-red-500" />
+          </div>
+
+          {/* Title */}
+          <h1
+            className="
+              mt-2
+
+              text-3xl md:text-4xl
+
+              font-black
+              tracking-tight
+
+              text-white
+            "
+          >
             TV Shows
           </h1>
-          <p className="text-sm text-gray-400 mt-1">
+
+          {/* Subtitle */}
+          <p
+            className="
+              mt-2
+              text-sm text-gray-400
+            "
+          >
             Binge-worthy series from around the world
           </p>
         </div>
 
-        {/* Accent line */}
-        <div className="hidden md:block h-[2px] w-24 bg-gradient-to-r from-red-600 to-transparent" />
+        {/* Accent */}
+        <div
+          className="
+            hidden md:block
+
+            h-[2px]
+            w-28
+
+            bg-gradient-to-r
+            from-red-600
+            to-transparent
+          "
+        />
       </div>
 
-      {/* 🎞 TV Show Grid */}
+      {/* TV Show Grid */}
       <div
         className="
           grid
@@ -31,25 +103,83 @@ const TvShowsList = () => {
           sm:grid-cols-3
           md:grid-cols-4
           lg:grid-cols-5
-          gap-x-4
+          xl:grid-cols-6
+
+          gap-x-5
           gap-y-8
+
           place-items-center
         "
       >
+
         {tvShow?.map((show) => (
           <div
             key={show.id}
-            className="transform transition duration-300 hover:scale-[1.04]"
+            className="
+              transition-all duration-300
+              hover:z-10
+            "
           >
-            <TvShowCard tvShowResults={show} />
+            <TvShowCard
+              tvShowResults={show}
+            />
           </div>
         ))}
       </div>
 
-      {/* ⏳ Loading / Empty State */}
+      {/* Loading */}
       {!tvShow?.length && (
-        <div className="flex items-center justify-center py-20 text-gray-500 text-sm">
-            <div className="w-10 h-10 border-2 border-gray-600 border-t-white rounded-full animate-spin" />
+        <div
+          className="
+            flex flex-col
+            items-center justify-center
+
+            py-24
+          "
+        >
+
+          {/* Spinner */}
+          <div className="relative">
+
+            <div
+              className="
+                w-16 h-16
+                rounded-full
+
+                border border-red-500/20
+              "
+            />
+
+            <div
+              className="
+                absolute inset-0
+
+                w-16 h-16
+                rounded-full
+
+                border-[3px]
+                border-transparent
+                border-t-red-500
+                border-r-red-700
+
+                animate-spin
+              "
+            />
+          </div>
+
+          {/* Text */}
+          <p
+            className="
+              mt-5
+
+              text-sm
+              text-gray-500
+
+              tracking-wide
+            "
+          >
+            Loading TV shows...
+          </p>
         </div>
       )}
     </section>
@@ -57,5 +187,3 @@ const TvShowsList = () => {
 };
 
 export default TvShowsList;
-
-

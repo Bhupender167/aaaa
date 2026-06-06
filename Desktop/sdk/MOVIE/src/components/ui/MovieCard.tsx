@@ -1,8 +1,8 @@
 import React from "react";
 import { Card, CardContent } from "./card";
 import type { MovieResults } from "../../Hooks/UseMovie";
-
 import { useNavigate } from "react-router-dom";
+import { Play } from "lucide-react";
 
 interface Props {
   movieResults: MovieResults;
@@ -11,38 +11,161 @@ interface Props {
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
 const MovieCard = ({ movieResults }: Props) => {
-  const navigate = useNavigate()
-  return (
-    <Card className="border-0 bg-transparent group cursor-pointer w-full max-w-[180px]" onClick={()=>navigate(`/player/${movieResults.id}`)}>
-      <CardContent className="p-0 relative overflow-hidden rounded-lg aspect-[2/3]">
+  const navigate = useNavigate();
 
-        {/* Poster Image */}
+  return (
+    <Card
+     onClick={() => navigate(`/infoPanelMovie/${movieResults.id}`)}
+      className="
+        relative overflow-hidden
+        border-0 bg-transparent
+        cursor-pointer
+        group
+        w-full max-w-[220px]
+        rounded-2xl
+        transition-all duration-500
+        hover:-translate-y-3
+        hover:scale-[1.03]
+      "
+    >
+      <CardContent className="p-0 relative aspect-[2/3] overflow-hidden rounded-2xl">
+
+        {/* Poster */}
         <img
-          src={`${IMAGE_BASE_URL}${movieResults.poster_path ?? movieResults.backdrop_path}`}
+          src={`${IMAGE_BASE_URL}${
+            movieResults.poster_path ?? movieResults.backdrop_path
+          }`}
           alt={movieResults.title}
-          className="w-full h-full object-cover
-                     transition-transform duration-300
-                     group-hover:scale-110"
+          className="
+            w-full h-full object-cover
+            transition-all duration-700
+            group-hover:scale-110
+            group-hover:brightness-75
+          "
         />
 
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent
-                        opacity-0 group-hover:opacity-100 transition duration-300" />
+        {/* Dark Overlay */}
+        <div
+          className="
+            absolute inset-0
+            bg-gradient-to-t
+            from-black via-black/40 to-transparent
+            opacity-80
+          "
+        />
 
-        {/* Movie Info */}
-        <div className="absolute bottom-2 left-2 right-2
-                        opacity-0 group-hover:opacity-100 transition duration-300">
-          <h3 className="text-white text-xs font-semibold truncate">
+        {/* Glass Reflection */}
+        <div
+          className="
+            absolute inset-0
+            bg-gradient-to-br
+            from-white/10 via-transparent to-transparent
+            opacity-0 group-hover:opacity-100
+            transition-all duration-500
+          "
+        />
+
+        {/* Rating Badge */}
+        <div
+          className="
+            absolute top-3 right-3
+            px-2 py-1 rounded-full
+            bg-black/70 backdrop-blur-md
+            border border-white/10
+            text-yellow-400
+            text-xs font-semibold
+            shadow-lg
+          "
+        >
+          ⭐ {movieResults.vote_average.toFixed(1)}
+        </div>
+
+        {/* Play Button */}
+        <div
+          className="
+            absolute inset-0
+            flex items-center justify-center
+            opacity-0 group-hover:opacity-100
+            transition-all duration-500
+          "
+        >
+          <div
+            className="
+              w-14 h-14 rounded-full
+              bg-white/20 backdrop-blur-xl
+              border border-white/20
+              flex items-center justify-center
+              shadow-2xl
+              scale-75 group-hover:scale-100
+              transition-all duration-500
+            "
+          >
+            <Play
+              className="text-white fill-white ml-1"
+              size={24}
+            />
+          </div>
+        </div>
+
+        {/* Bottom Content */}
+        <div
+          className="
+            absolute bottom-0 left-0 right-0
+            p-4
+            translate-y-6
+            opacity-0
+            group-hover:translate-y-0
+            group-hover:opacity-100
+            transition-all duration-500
+          "
+        >
+          <h3
+            className="
+              text-white
+              text-sm md:text-base
+              font-bold
+              line-clamp-1
+              drop-shadow-lg
+            "
+          >
             {movieResults.title}
           </h3>
 
-          <div className="flex justify-between items-center text-[10px] text-gray-300 mt-1">
-            <span>{movieResults.release_date?.slice(0, 4)}</span>
-            <span className="text-green-400 font-semibold">
-              ⭐ {movieResults.vote_average.toFixed(1)}
+          <div className="flex items-center justify-between mt-2">
+
+            <span
+              className="
+                text-xs text-gray-300
+                font-medium
+              "
+            >
+              {movieResults.release_date?.slice(0, 4)}
             </span>
+
+            <span
+              className="
+                px-2 py-1 rounded-full
+                bg-red-600/90
+                text-[10px]
+                font-semibold
+                text-white
+              "
+            >
+              HD
+            </span>
+
           </div>
         </div>
+
+        {/* Shadow */}
+        <div
+          className="
+            absolute inset-0
+            rounded-2xl
+            shadow-[inset_0_-120px_100px_rgba(0,0,0,0.8)]
+            pointer-events-none
+          "
+        />
 
       </CardContent>
     </Card>

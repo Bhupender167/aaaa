@@ -4,7 +4,7 @@ import TrendingTv from "./TrendingTv";
 
 const Trending = () => {
   return (
-    <div className="space-y-14">
+    <div className="">
       <TrendingMovie />
       <TrendingTv />
     </div>

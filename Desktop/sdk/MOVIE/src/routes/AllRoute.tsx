@@ -8,11 +8,16 @@ import Player from "../components/ui/Player"
 import PlayerTv from "../components/ui/PlayerTv"
 import InfoPanel from "../components/extras/InfoPanel"
 import MovieInfoPanel from "../components/extras/MovieInfoPanel"
+import Login from "../components/ui/login"
 
 const AllRoute = () => {
   return(
     <Routes>
+
+      
         <Route path="/" element={<Trending/>} />
+
+        <Route path="/credentials" element={<Login/>}  />
         <Route path="/movies" element={<MovieList/>} />
 
         <Route path="/tvshows" element={<TvShowsList/>} />
@@ -26,6 +31,10 @@ const AllRoute = () => {
 
           <Route path="/infoPanel/:infoId" element={<InfoPanel/>}  />
           <Route path="/infoPanelMovie/:infoId" element={<MovieInfoPanel/>}  />
+
+          
+
+
 
     </Routes>
   )
