@@ -1,4 +1,4 @@
-import { createContext, useState } from "react";
+import { createContext, useState, type ReactNode } from "react";
 
 type GenreContextType = {
   genre: number | null;
@@ -10,7 +10,7 @@ export const GenreContext = createContext<GenreContextType>({
   setGenre: () => {},
 });
 
-export const GenresProvider = ({ children }: { children: React.ReactNode }) => {
+export const GenresProvider = ({ children }: { children: ReactNode }) => {
   const [genre, setGenre] = useState<number | null>(null);
 
   return (

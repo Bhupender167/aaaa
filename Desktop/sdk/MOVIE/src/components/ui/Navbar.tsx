@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState, type ChangeEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Search, Menu, X } from "lucide-react";
 
@@ -56,31 +56,15 @@ const Navbar = () => {
   const [focused, setFocused] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const { searchText, setSearchText }: {
-    searchText: string;
-    setSearchText: React.Dispatch<
-      React.SetStateAction<string>
-    >;
-  } = useContext(SearchResultContext);
+  const { searchText, setSearchText } = useContext(SearchResultContext);
 
   const navigate = useNavigate();
 
-  const { user, isSignedIn }: {
-    user: any;
-    isSignedIn: boolean;
-  } = useUser();
+  const { user, isSignedIn } = useUser();
 
-  const {
-    openSignIn,
-    openSignUp,
-  }: {
-    openSignIn: () => void;
-    openSignUp: () => void;
-  } = useClerk();
+  const { openSignIn, openSignUp } = useClerk();
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
 
     setSearchText(value);

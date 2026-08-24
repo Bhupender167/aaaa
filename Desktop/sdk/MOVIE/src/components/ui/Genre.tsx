@@ -1,8 +1,8 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { GenreContext } from "../../context/genreContext";
 
-import { Button } from "@/components/ui/button";
+import { Button } from "./button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,7 +11,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+} from "./dropdown-menu";
 
 const genreList = [
   { id: 28, name: "Action" },
@@ -37,8 +37,7 @@ const genreList = [
 
 const Genre = () => {
   const { genre, setGenre } = useContext(GenreContext);
-  const [genreName,setGenreName] = useState()
-  console.log(genre)
+  const [genreName, setGenreName] = useState<string>("Genres");
   const navigate = useNavigate();
 
   const onChange = (value: string) => {

@@ -1,5 +1,3 @@
-import React from "react";
-
 import useTvShowList from "../../Hooks/UseTvShowList";
 
 import TvShowCard from "./TvShowCard";

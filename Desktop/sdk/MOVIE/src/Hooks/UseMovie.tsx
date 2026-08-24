@@ -1,24 +1,15 @@
 import { useEffect, useState } from "react";
 import apiClient from "../services/api-client";
+import type { MediaResult } from "../types/media";
 
-
-export interface MovieResults {
-    adult:boolean,
-    original_language:string,
-    original_title:string,
-    title:string,
-    backdrop_path:string,
-    poster_path:string,
-    overview:string,
-    name?:string,
-}
-
-
-const useMovieList = (genre?: number|null)=> {
-
-    const [movieList,setMovieList] = useState<MovieResults[]>()
+const useMovieList = (genre?: number | null) => {
+  const [movieList, setMovieList] = useState<MediaResult[]>();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
     const fetchMovieList = async () => {
+        setLoading(true);
+        setError(null);
         try{
            const res = await apiClient.get('/discover/movie',{
              params:{
@@ -26,14 +17,16 @@ const useMovieList = (genre?: number|null)=> {
             }
            })
 
-           
-
-
            setMovieList(res.data.results)
            console.log(res.data.results)
         }
         catch(error){
-
+            console.error("Failed to fetch movie list", error);
+            setError(error instanceof Error ? error.message : "Failed to fetch movies");
+            setMovieList([]);
+        }
+        finally {
+            setLoading(false);
         }
     }
     useEffect(()=>{
@@ -41,7 +34,9 @@ const useMovieList = (genre?: number|null)=> {
     },[genre])
 
     return{
-        movieList
+        movieList,
+        loading,
+        error
     }
 
 }

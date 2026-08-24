@@ -1,12 +1,8 @@
 import { useEffect, useState } from "react";
 import apiClient from "../services/api-client";
+import type { MediaResult, Season } from "../types/media";
 
-interface Season {
-  season_number: number;
-  episode_count: number;
-}
-
-interface TvInfo {
+interface TvInfo extends MediaResult {
   number_of_seasons: number;
   number_of_episodes: number;
   seasons: Season[];

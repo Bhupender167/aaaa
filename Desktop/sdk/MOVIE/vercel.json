@@ -1,0 +1,14 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "outputDirectory": "dist",
+  "env": {
+    "VITE_TMDB_API_KEY": "@vite_tmdb_api_key",
+    "VITE_CLERK_PUBLISHABLE_KEY": "@vite_clerk_publishable_key"
+  },
+  "git": {
+    "deploymentEnabled": {
+      "main": true
+    }
+  }
+}

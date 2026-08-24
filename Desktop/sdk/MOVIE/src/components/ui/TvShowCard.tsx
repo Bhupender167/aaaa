@@ -1,11 +1,15 @@
-import React from "react";
 import { Card, CardContent } from "./card";
 import { useNavigate } from "react-router-dom";
 import { Play } from "lucide-react";
+import type { MediaResult } from "../../types/media";
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";
 
-const TvShowCard = ({ tvShowResults }) => {
+interface Props {
+  tvShowResults: MediaResult;
+}
+
+const TvShowCard = ({ tvShowResults }: Props) => {
   const navigate = useNavigate();
 
   return (

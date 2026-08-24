@@ -1,16 +1,14 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import logo from "../../assets/ChatGPT_Image_Jan_12__2026__06_44_47_AM-removebg-preview.png";
 
-interface SplashScreenProps {
-  redirectTo?: string;
-  delay?: number;
-}
-
-const SplashScreen: React.FC<SplashScreenProps> = ({
+const SplashScreen = ({
   redirectTo = "/",
   delay = 2500,
+}: {
+  redirectTo?: string;
+  delay?: number;
 }) => {
   const navigate = useNavigate();
 

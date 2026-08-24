@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
 import {
@@ -93,7 +93,7 @@ const TrailerModal = ({
   );
 };
 
-const InfoPanel: React.FC = () => {
+const InfoPanel = () => {
   const { infoId } = useParams<{ infoId: string }>();
 
   const navigate = useNavigate();
@@ -412,7 +412,7 @@ const InfoPanel: React.FC = () => {
               {/* Genres */}
               <div className="flex flex-wrap gap-3">
 
-                {info.genres.map((genre: any) => (
+                {info.genres?.map((genre: any) => (
                   <span
                     key={genre.id}
                     className="

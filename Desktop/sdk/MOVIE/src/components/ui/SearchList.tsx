@@ -1,8 +1,8 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 
 import { SearchResultContext } from "../../context/searchResultContext";
 
-import useMultiSearch from "../../Hooks/useMultiSearch";
+import useMultiSearch from "../../Hooks/UseMultiSearch";
 
 import MovieCard from "./MovieCard";
 import TvShowCard from "./TvShowCard";

@@ -1,11 +1,10 @@
-import React from "react";
 import { Card, CardContent } from "./card";
-import type { MovieResults } from "../../Hooks/UseMovie";
+import type { MediaResult } from "../../types/media";
 import { useNavigate } from "react-router-dom";
 import { Play } from "lucide-react";
 
 interface Props {
-  movieResults: MovieResults;
+  movieResults: MediaResult;
 }
 
 const IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500";

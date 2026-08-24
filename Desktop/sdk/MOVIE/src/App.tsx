@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "./components/ui/Navbar";
 import AllRoute from "./routes/AllRoute";
 import SplashScreen from "./components/extras/SplashScreen";
 
-const App: React.FC = () => {
+const App = () => {
   const [showSplash, setShowSplash] = useState(true);
 
   useEffect(() => {
